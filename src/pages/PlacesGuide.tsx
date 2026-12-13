@@ -12,6 +12,10 @@ import {
   Ticket,
   X,
 } from 'lucide-react';
+import baldaChamberImg from '../assets/images/balda_caves_chamber.jpg';
+import baldaEntranceImg from '../assets/images/balda_caves_entrance.jpg';
+import baldaPondImg from '../assets/images/balda_tabletop_pond.jpg';
+import baldaSkylightImg from '../assets/images/balda_caves_skylight.jpg';
 import borraImg from '../assets/images/araku_borra_caves_1797045475342.jpg';
 import chaparaiImg from '../assets/images/araku_chaparai_campfire_1797045475769.jpg';
 import katikaImg from '../assets/images/araku_katika_waterfall_1797045475280.jpg';
@@ -659,46 +663,46 @@ const PLACE_STORIES: PlaceStory[] = [
     name: 'Balda Caves',
     dayTag: 'Day 1 Araku',
     category: 'caves_falls',
-    distanceLabel: '122 km · Quiet Offbeat Trail',
+    distanceLabel: '~45 km from Araku · Koraput Border',
     bestTime: '04:30 PM – 05:30 PM',
     ticketLabel: '₹20 entry',
-    durationLabel: 'Avg 25m · Allotted 40m',
+    durationLabel: 'Avg 30m · Allotted 45m',
     description:
-      'A peaceful off-the-beaten-path limestone crevice tucked quietly in green forest hills near Araku, offering natural rock corridors without the commercial tour-bus crowds of Borra.',
+      'Known locally as Balda Gumpha, this raw hilltop rock cavern on the Araku–Koraput border features a wide stone chamber housing the Donger Dei shrine, a signature natural ceiling skylight hole, and the sweeping Table-Top mountain plateau and hilltop pond right above it.',
     photos: [
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Limestone_cave_at_andaman_5.jpg/1280px-Limestone_cave_at_andaman_5.jpg',
-        fallbackSrc: borraImg,
-        caption: 'Raw untouched limestone arches & natural mossy rock crevices',
-        alt: 'Natural limestone cave interior formations',
+        src: 'https://orissatours.com/ot/wp-content/uploads/2023/12/Balda-Cave-Hill-Station-4-1024x768.jpg',
+        fallbackSrc: baldaChamberImg,
+        caption: 'Inside Balda Cave — natural rock chamber & Donger Dei shrine alcove',
+        alt: 'Interior cavern chamber inside Balda Caves with natural stone pillar and shrine arch',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Limestone_cave_at_andaman_4.jpg/1280px-Limestone_cave_at_andaman_4.jpg',
-        fallbackSrc: borraImg,
-        caption: 'Textured mineral stone walls sculpted over centuries',
-        alt: 'Rough textured limestone cave corridor',
+        src: 'https://orissatours.com/ot/wp-content/uploads/2023/12/Balda-Cave-Hill-Station-9-1024x576.jpg',
+        fallbackSrc: baldaSkylightImg,
+        caption: 'Balda Cave’s iconic natural roof skylight illuminating the cavern floor',
+        alt: 'Sunlight streaming through the overhead natural opening inside Balda Caves',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Limestone_cave_at_andaman_8.jpg/1280px-Limestone_cave_at_andaman_8.jpg',
-        fallbackSrc: borraImg,
-        caption: 'Cool rocky cavern passage framed by wild greenery',
-        alt: 'Natural rock cavern opening in forest',
+        src: 'https://orissatours.com/ot/wp-content/uploads/2023/12/Balda-Cave-Hill-Station-10-1024x576.jpg',
+        fallbackSrc: baldaEntranceImg,
+        caption: 'Red laterite hillside trail & natural rock-face entrances to Balda Gumpha',
+        alt: 'Hillside entrance openings of Balda Caves with red dirt approach path',
       },
       {
-        src: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Entrance_to_Borra_caves_from_above_01.jpg/1280px-Entrance_to_Borra_caves_from_above_01.jpg',
-        fallbackSrc: valleyImg,
-        caption: 'Forested Eastern Ghats hillslope leading toward cave opening',
-        alt: 'Forested rock steps leading into limestone valley cave',
+        src: 'https://tourmyodisha.com/wp-content/uploads/2025/10/Balda-Pond-in-Koraput-Odisha-1024x768.jpg',
+        fallbackSrc: baldaPondImg,
+        caption: 'Balda Table-Top mountain plateau & hilltop pond directly above the caves',
+        alt: 'Aerial view of the flat Balda Table-Top plateau and freshwater hilltop pond',
       },
     ],
     whyVisit: [
-      'Unhurried, crowd-free cavern experience for ₹20 per person.',
-      'Raw unlit cave atmosphere appeals to explorers who prefer natural forest trails.',
-      'Close enough to Dumbriguda–Chaparai loop that it pairs smoothly late afternoon.',
+      'Authentic, uncommercialized hillside rock cavern with a dramatic natural skylight opening and peaceful local shrine.',
+      'Pairs the cave exploration with a panoramic walk across the flat Balda Table-Top plateau and hilltop pond above it.',
+      'Crowd-free and budget-friendly (₹20), offering a completely raw, quiet Eastern Ghats contrast to busy Borra Caves.',
     ],
     whyNotVisit: [
-      'Much smaller than Borra Caves — feels underwhelming if visited right after Borra on the same day.',
-      'Minimal internal lighting; needs phone flashlights and sturdy walking shoes.',
+      'Completely different from Borra’s deep stalactite caverns — Balda is an open, raw hillside rock cave rather than a lit limestone tunnel.',
+      'Last stretch involves dusty unpaved village/hilltop tracks and minimal railings; bring torchlight and sturdy shoes.',
     ],
   },
   {
@@ -924,6 +928,7 @@ export const PlacesGuide: React.FC<PlacesGuideProps> = ({
                     src={resolveSrc(mainFrame)}
                     alt={mainFrame.alt}
                     loading={index < 2 ? 'eager' : 'lazy'}
+                    referrerPolicy="no-referrer"
                     onError={() => markFailed(mainFrame.src)}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -970,6 +975,7 @@ export const PlacesGuide: React.FC<PlacesGuideProps> = ({
                           src={resolveSrc(frame)}
                           alt={frame.alt}
                           loading="lazy"
+                          referrerPolicy="no-referrer"
                           onError={() => markFailed(frame.src)}
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
@@ -1049,6 +1055,7 @@ export const PlacesGuide: React.FC<PlacesGuideProps> = ({
             <img
               src={resolveSrc(lightbox.frame)}
               alt={lightbox.frame.alt}
+              referrerPolicy="no-referrer"
               onError={() => markFailed(lightbox.frame.src)}
               className="max-h-[76vh] w-full object-contain bg-black"
             />
